@@ -1,0 +1,1128 @@
+<<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T.R.I.A.N.A - Dunia Digital 💖</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Fonts: Nunito untuk font bulat yang ramah, bersih, dan cute -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            primary: '#FF4D8D',      // Pink Utama
+                            primaryHover: '#E63977', // Pink Hover
+                            light: '#FFE4EF',        // Pink Muda
+                            bg: '#FFF5F8',           // Pink Sangat Muda (Background)
+                            border: '#FFD6E7',       // Border Kartu
+                        }
+                    },
+                    boxShadow: {
+                        'pink-soft': '0 6px 24px -4px rgba(255, 77, 141, 0.14)',
+                        'pink-glow': '0 8px 25px -4px rgba(255, 77, 141, 0.38)',
+                        'doodle': '3px 3px 0px #FFD6E7',
+                        'doodle-active': '4px 4px 0px #FF4D8D',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Mencegah scroll horizontal & highlight biru saat tap di HP */
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
+            -webkit-tap-highlight-color: transparent;
+            background-color: #FFF5F8;
+            color: #1F2937;
+        }
+
+        /* Pola titik-titik pink halus di background */
+        .bg-doodle-pattern {
+            background-image: radial-gradient(#FFD6E7 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+
+        /* Animasi mengambang lucu untuk dekorasi doodle */
+        @keyframes floatCute {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(5deg); }
+        }
+        @keyframes floatCuteReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(-6deg); }
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .doodle-float {
+            animation: floatCute 3.5s ease-in-out infinite;
+        }
+        .doodle-float-rev {
+            animation: floatCuteReverse 4s ease-in-out infinite;
+        }
+        .animate-pop {
+            animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Custom border ala stiker doodle */
+        .doodle-dashed {
+            background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='24' ry='24' stroke='%23FF4D8DFF' stroke-width='2.5' stroke-dasharray='8%2c 8' stroke-dashoffset='0' stroke-linecap='round'/%3e%3c/svg%3e");
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#FF4D8D] selection:text-white bg-doodle-pattern relative pb-16">
+
+    <!-- DEKORASI DOODLE CUTE MENGAMBANG DI PINGGIR HALAMAN -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+        <!-- Kiri Atas: Awan Putih & Bintang Kuning -->
+        <svg class="absolute top-6 left-2 sm:left-8 w-14 h-14 text-white drop-shadow-sm doodle-float opacity-90" viewBox="0 0 64 64" fill="currentColor">
+            <path d="M46 28c-.4-6.7-6-12-12.8-12-5.3 0-9.9 3.2-11.8 7.8C16.2 24.4 12 28.8 12 34.2 12 40.2 16.8 45 22.8 45h22.4C50.6 45 55 40.6 55 35.2c0-4.9-3.6-8.9-9-7.2z" stroke="#FFD6E7" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <!-- Kanan Atas: Hati Pink Doodle -->
+        <svg class="absolute top-24 right-2 sm:right-10 w-10 h-10 text-[#FF4D8D]/25 doodle-float-rev" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <!-- Kiri Tengah: Bintang Kuning Doodle -->
+        <svg class="absolute top-1/2 left-1 sm:left-6 w-11 h-11 text-amber-300/60 doodle-float-rev" viewBox="0 0 24 24" fill="currentColor" stroke="#F59E0B" stroke-width="1.2">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+        </svg>
+        <!-- Kanan Bawah: Panah Corat-coret Pink -->
+        <svg class="absolute bottom-24 right-2 sm:right-8 w-14 h-14 text-[#FF4D8D]/30 doodle-float" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 48 C 20 24, 38 22, 48 16"/>
+            <path d="M38 14 L 50 15 L 45 26"/>
+        </svg>
+        <!-- Kiri Bawah: Hati Kecil -->
+        <svg class="absolute bottom-14 left-3 sm:left-10 w-9 h-9 text-[#FF4D8D]/25 doodle-float" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+    </div>
+
+    <!-- CONTAINER UTAMA -->
+    <div class="relative z-10 max-w-2xl mx-auto px-4 pt-6 sm:pt-8">
+
+        <!-- 1. HEADER SECTION -->
+        <header class="relative bg-white rounded-3xl p-5 sm:p-6 border-2 border-[#FFD6E7] shadow-doodle mb-6">
+            <!-- Stiker "CUTE!" di pinggir header -->
+            <div class="absolute -top-3.5 right-4 sm:right-6 bg-amber-300 text-gray-900 font-black text-[11px] sm:text-xs px-3 py-1 rounded-full border-2 border-white shadow-md rotate-6 tracking-wider select-none flex items-center gap-1">
+                <span>✨ CUTE!</span>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <!-- Logo Kotak Pink #FF4D8D dengan huruf "T" putih + doodle hati pink kecil di sampingnya -->
+                <div class="relative shrink-0">
+                    <div class="w-15 h-15 sm:w-16 sm:h-16 w-14 h-14 rounded-2xl bg-[#FF4D8D] flex items-center justify-center shadow-pink-glow border-2 border-white">
+                        <span class="text-white font-black text-3xl sm:text-4xl tracking-tight select-none">T</span>
+                    </div>
+                    <!-- Doodle hati pink kecil di samping logo -->
+                    <span class="absolute -bottom-1.5 -right-2 bg-white rounded-full p-1 shadow-xs border border-[#FFD6E7] text-sm leading-none doodle-float">
+                        💖
+                    </span>
+                </div>
+
+                <!-- Judul, Badge Bintang & Subtitle -->
+                <div class="flex-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h1 class="text-xl sm:text-2xl font-black text-gray-900 tracking-tight leading-none">
+                            T.R.I.A.N.A.
+                        </h1>
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#FFE4EF] text-[#FF4D8D] border border-[#FFD6E7] tracking-wide uppercase">
+                            <span>⭐</span> DUNIA DIGITAL
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm font-extrabold text-gray-600 mt-1.5 leading-snug">
+                        Triana Vlog — Tools Gambar + Video Jualan Doodle Cute Flow AI 30 Detik 💖
+                    </p>
+                </div>
+            </div>
+        </header>
+
+        <!-- 2. INPUT SECTION (6 KOTAK WAJIB + TOMBOL CONTOH ISI OTOMATIS) -->
+        <section class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-[#FFD6E7] shadow-doodle mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b-2 border-dashed border-[#FFD6E7]">
+                <h2 class="text-base sm:text-lg font-black text-gray-900 flex items-center gap-2">
+                    <span class="text-lg">🎀</span>
+                    Isi Detail Produk Jualan
+                </h2>
+                
+                <!-- Tombol Contoh Isi Otomatis -->
+                <button 
+                    type="button"
+                    onclick="fillExampleData()"
+                    class="px-3.5 py-2 rounded-full bg-[#FFE4EF] hover:bg-[#FF4D8D] text-[#FF4D8D] hover:text-white font-extrabold text-xs sm:text-sm border border-[#FFD6E7] transition-all active:scale-95 cursor-pointer shadow-xs flex items-center gap-1.5"
+                >
+                    <span>Contoh Isi Otomatis 💖</span>
+                </button>
+            </div>
+
+            <!-- 6 Kotak Input -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+                <!-- 1. Nama Produk / Tema -->
+                <div>
+                    <label for="inputNama" class="block text-xs sm:text-sm font-extrabold text-gray-800 mb-1">
+                        1. Nama Produk / Tema ✨
+                    </label>
+                    <input 
+                        type="text" 
+                        id="inputNama" 
+                        placeholder="Contoh: Serum Wajah Glowing Pink, Tiny Ants Masak Rendang"
+                        class="w-full px-3.5 py-3 rounded-2xl bg-[#FFF5F8] border-2 border-[#FFD6E7] text-gray-900 font-bold text-xs sm:text-sm placeholder-gray-400 focus:outline-none focus:border-[#FF4D8D] focus:bg-white transition-all"
+                    >
+                </div>
+
+                <!-- 2. Warna / Mood -->
+                <div>
+                    <label for="inputMood" class="block text-xs sm:text-sm font-extrabold text-gray-800 mb-1">
+                        2. Warna / Mood 🎨
+                    </label>
+                    <input 
+                        type="text" 
+                        id="inputMood" 
+                        placeholder="Contoh: Pink Pastel, Golden Hour"
+                        class="w-full px-3.5 py-3 rounded-2xl bg-[#FFF5F8] border-2 border-[#FFD6E7] text-gray-900 font-bold text-xs sm:text-sm placeholder-gray-400 focus:outline-none focus:border-[#FF4D8D] focus:bg-white transition-all"
+                    >
+                </div>
+
+                <!-- 3. Fungsi Produk -->
+                <div>
+                    <label for="inputFungsi" class="block text-xs sm:text-sm font-extrabold text-gray-800 mb-1">
+                        3. Fungsi Produk 💡
+                    </label>
+                    <input 
+                        type="text" 
+                        id="inputFungsi" 
+                        placeholder="Contoh: Mencerahkan & Melembabkan"
+                        class="w-full px-3.5 py-3 rounded-2xl bg-[#FFF5F8] border-2 border-[#FFD6E7] text-gray-900 font-bold text-xs sm:text-sm placeholder-gray-400 focus:outline-none focus:border-[#FF4D8D] focus:bg-white transition-all"
+                    >
+                </div>
+
+                <!-- 4. Manfaat Produk -->
+                <div>
+                    <label for="inputManfaat" class="block text-xs sm:text-sm font-extrabold text-gray-800 mb-1">
+                        4. Manfaat Produk 🌟
+                    </label>
+                    <input 
+                        type="text" 
+                        id="inputManfaat" 
+                        placeholder="Contoh: Glowing 7 hari, Flek Memudar"
+                        class="w-full px-3.5 py-3 rounded-2xl bg-[#FFF5F8] border-2 border-[#FFD6E7] text-gray-900 font-bold text-xs sm:text-sm placeholder-gray-400 focus:outline-none focus:border-[#FF4D8D] focus:bg-white transition-all"
+                    >
+                </div>
+
+                <!-- 5. Kualitas Produk -->
+                <div>
+                    <label for="inputKualitas" class="block text-xs sm:text-sm font-extrabold text-gray-800 mb-1">
+                        5. Kualitas Produk 🛡️
+                    </label>
+                    <input 
+                        type="text" 
+                        id="inputKualitas" 
+                        placeholder="Contoh: BPOM, 100% Original, Bahan Alami"
+                        class="w-full px-3.5 py-3 rounded-2xl bg-[#FFF5F8] border-2 border-[#FFD6E7] text-gray-900 font-bold text-xs sm:text-sm placeholder-gray-400 focus:outline-none focus:border-[#FF4D8D] focus:bg-white transition-all"
+                    >
+                </div>
+
+                <!-- 6. Promo / CTA -->
+                <div>
+                    <label for="inputPromo" class="block text-xs sm:text-sm font-extrabold text-gray-800 mb-1">
+                        6. Promo / CTA 🛒
+                    </label>
+                    <input 
+                        type="text" 
+                        id="inputPromo" 
+                        placeholder="Contoh: Diskon 50% + Gratis Ongkir, Checkout Sekarang"
+                        class="w-full px-3.5 py-3 rounded-2xl bg-[#FFF5F8] border-2 border-[#FFD6E7] text-gray-900 font-bold text-xs sm:text-sm placeholder-gray-400 focus:outline-none focus:border-[#FF4D8D] focus:bg-white transition-all"
+                    >
+                </div>
+            </div>
+
+            <!-- Baris Info & Tombol Reset Kecil -->
+            <div class="mt-3.5 flex items-center justify-between text-[11px] sm:text-xs font-bold text-gray-500">
+                <span>*Jika dikosongkan otomatis terisi teks default cantik ✨</span>
+                <button 
+                    type="button" 
+                    onclick="resetAll()" 
+                    class="text-[#FF4D8D] hover:underline font-extrabold cursor-pointer ml-2 shrink-0"
+                >
+                    🔄 Reset Semua
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. GRID 2 KOLOM, 30 KARTU KONSEP -->
+        <section class="mb-7">
+            <div class="flex items-center justify-between px-1 mb-3.5">
+                <h2 class="text-base sm:text-lg font-black text-gray-900 flex items-center gap-2">
+                    <span>🌸</span>
+                    Pilih 1 Konsep Visual (30 Gaya)
+                </h2>
+                <span id="selectedBadge" class="text-xs font-extrabold text-[#FF4D8D] bg-white border border-[#FFD6E7] px-3 py-1 rounded-full shadow-xs">
+                    Belum dipilih
+                </span>
+            </div>
+
+            <!-- Grid 2 Kolom -->
+            <div id="categoryGrid" class="grid grid-cols-2 gap-3 sm:gap-4">
+                <!-- Kartu di-render via JavaScript -->
+            </div>
+
+            <!-- Textarea Khusus Jika Memilih Kartu 30 (Custom Style) -->
+            <div id="customStyleWrapper" class="hidden mt-4 bg-white rounded-3xl p-5 border-2 border-[#FF4D8D] shadow-doodle-active animate-pop">
+                <label for="customStyleInput" class="block text-sm font-black text-[#FF4D8D] mb-2">
+                    ✍️ Tulis Konsep Gaya Sendiri (Bebas Kreasi):
+                </label>
+                <textarea 
+                    id="customStyleInput" 
+                    rows="2"
+                    placeholder="Contoh: melayang di atas awan kapas pink lembut dengan kelopak bunga sakura..."
+                    class="w-full px-4 py-3 rounded-2xl bg-[#FFF5F8] border-2 border-[#FFD6E7] text-gray-900 font-bold text-sm placeholder-gray-400 focus:outline-none focus:border-[#FF4D8D] focus:bg-white transition-all resize-none"
+                ></textarea>
+            </div>
+        </section>
+
+        <!-- 4. HASIL DI BAWAH GRID - 3 TAB UTAMA -->
+        <section id="outputArea">
+            <!-- Navigasi 3 Tab -->
+            <div class="grid grid-cols-3 gap-2 bg-white p-2 rounded-3xl border-2 border-[#FFD6E7] shadow-doodle mb-4">
+                <button 
+                    type="button" 
+                    id="tabBtn1" 
+                    onclick="switchTab(1)"
+                    class="py-2.5 px-2 rounded-2xl font-black text-[11px] sm:text-xs leading-tight transition-all cursor-pointer bg-[#FF4D8D] text-white shadow-sm flex flex-col items-center justify-center text-center gap-0.5"
+                >
+                    <span class="text-sm sm:text-base">💖</span>
+                    <span>TAB 1: PROMPT GAMBAR</span>
+                </button>
+
+                <button 
+                    type="button" 
+                    id="tabBtn2" 
+                    onclick="switchTab(2)"
+                    class="py-2.5 px-2 rounded-2xl font-black text-[11px] sm:text-xs leading-tight transition-all cursor-pointer text-gray-600 hover:bg-[#FFF5F8] flex flex-col items-center justify-center text-center gap-0.5"
+                >
+                    <span class="text-sm sm:text-base">🎬</span>
+                    <span>TAB 2: VIDEO FLOW 30s</span>
+                </button>
+
+                <button 
+                    type="button" 
+                    id="tabBtn3" 
+                    onclick="switchTab(3)"
+                    class="py-2.5 px-2 rounded-2xl font-black text-[11px] sm:text-xs leading-tight transition-all cursor-pointer text-gray-600 hover:bg-[#FFF5F8] flex flex-col items-center justify-center text-center gap-0.5"
+                >
+                    <span class="text-sm sm:text-base">💬</span>
+                    <span>TAB 3: DOODLE & SUARA</span>
+                </button>
+            </div>
+
+            <!-- PESAN JIKA BELUM PILIH KARTU -->
+            <div id="noSelectionNotice" class="bg-white rounded-3xl p-8 border-2 border-dashed border-[#FF4D8D] text-center shadow-pink-soft">
+                <div class="text-4xl mb-2 doodle-float">👆💖</div>
+                <p class="text-base sm:text-lg font-black text-[#FF4D8D]">
+                    Pilih 1 kartu di atas dulu ya, Bun! 💖
+                </p>
+                <p class="text-xs sm:text-sm font-bold text-gray-500 mt-1">
+                    Klik salah satu dari 30 konsep gambar lucu di atas untuk memunculkan prompt otomatis.
+                </p>
+            </div>
+
+            <!-- KONTEN TAB 1: PROMPT GAMBAR 💖 -->
+            <div id="tabContent1" class="hidden bg-white rounded-3xl p-5 sm:p-6 border-2 border-[#FFD6E7] shadow-doodle animate-pop">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-base sm:text-lg font-black text-gray-900">
+                        PROMPT GAMBAR 💖
+                    </h3>
+                    <span class="text-xs font-extrabold bg-[#FFE4EF] text-[#FF4D8D] px-3 py-1 rounded-full">
+                        Rasio 9:16
+                    </span>
+                </div>
+
+                <!-- Kotak Besar Prompt Gambar -->
+                <textarea 
+                    id="promptGambarOutput" 
+                    rows="5" 
+                    readonly
+                    class="w-full p-4 rounded-2xl bg-[#FFF5F8] border-2 border-[#FFD6E7] text-gray-800 font-bold text-sm sm:text-base leading-relaxed focus:outline-none focus:border-[#FF4D8D] resize-none select-all mb-4"
+                ></textarea>
+
+                <!-- Tombol Salin Prompt Gambar -->
+                <button 
+                    type="button"
+                    id="btnCopyGambar"
+                    onclick="handleCopy('promptGambarOutput', 'btnCopyGambar', 'Salin Prompt Gambar')"
+                    class="w-full py-4 px-6 rounded-2xl bg-[#FF4D8D] hover:bg-[#E63977] active:scale-[0.98] text-white font-black text-base sm:text-lg shadow-pink-glow transition-all flex items-center justify-center gap-2 cursor-pointer"
+                >
+                    <span>📋 Salin Prompt Gambar</span>
+                </button>
+
+                <!-- Tulisan Kecil Cara Pakai -->
+                <div class="mt-4 p-3.5 rounded-2xl bg-[#FFF5F8] border border-[#FFD6E7] text-xs font-bold text-gray-600 leading-relaxed">
+                    💡 <span class="text-[#FF4D8D] font-extrabold">Cara pakai:</span> Salin &gt; Tempel di <span class="underline">gemini.google.com</span> &gt; Tambah <span class="text-gray-900 font-extrabold">'Buatkan gambar:'</span> &gt; Generate &gt; Download
+                </div>
+            </div>
+
+            <!-- KONTEN TAB 2: PROMPT VIDEO JUALAN FLOW AI - 30 DETIK (3 Scene x 10 Detik) 🎬 -->
+            <div id="tabContent2" class="hidden bg-white rounded-3xl p-5 sm:p-6 border-2 border-[#FFD6E7] shadow-doodle animate-pop">
+                <div class="mb-4">
+                    <h3 class="text-base sm:text-lg font-black text-gray-900 leading-snug">
+                        PROMPT VIDEO JUALAN FLOW AI - 30 DETIK (3 Scene x 10 Detik) 🎬
+                    </h3>
+                    <p class="text-xs font-bold text-[#FF4D8D] mt-0.5">
+                        Sudah dilengkapi efek overlay doodle cute otomatis di setiap scene!
+                    </p>
+                </div>
+
+                <!-- Kotak Besar 3 Scene Video -->
+                <div class="space-y-4 mb-5">
+                    <!-- SCENE 1 -->
+                    <div class="bg-[#FFF5F8] p-3.5 rounded-2xl border-2 border-[#FFD6E7]">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-black text-[#FF4D8D] uppercase">
+                                SCENE 1 (0-10 Detik - HOOK + MASALAH)
+                            </span>
+                            <span class="text-[11px] font-extrabold bg-white px-2 py-0.5 rounded-full text-gray-600 border border-[#FFD6E7]">10s</span>
+                        </div>
+                        <textarea 
+                            id="scene1Output" 
+                            rows="4" 
+                            readonly
+                            class="w-full p-3 rounded-xl bg-white border border-[#FFD6E7] text-gray-800 font-bold text-xs sm:text-sm leading-relaxed focus:outline-none resize-none select-all"
+                        ></textarea>
+                    </div>
+
+                    <!-- SCENE 2 -->
+                    <div class="bg-[#FFF5F8] p-3.5 rounded-2xl border-2 border-[#FFD6E7]">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-black text-[#FF4D8D] uppercase">
+                                SCENE 2 (10-20 Detik - FUNGSI + MANFAAT + KUALITAS)
+                            </span>
+                            <span class="text-[11px] font-extrabold bg-white px-2 py-0.5 rounded-full text-gray-600 border border-[#FFD6E7]">10s</span>
+                        </div>
+                        <textarea 
+                            id="scene2Output" 
+                            rows="4" 
+                            readonly
+                            class="w-full p-3 rounded-xl bg-white border border-[#FFD6E7] text-gray-800 font-bold text-xs sm:text-sm leading-relaxed focus:outline-none resize-none select-all"
+                        ></textarea>
+                    </div>
+
+                    <!-- SCENE 3 -->
+                    <div class="bg-[#FFF5F8] p-3.5 rounded-2xl border-2 border-[#FFD6E7]">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-black text-[#FF4D8D] uppercase">
+                                SCENE 3 (20-30 Detik - BUKTI + CHECKOUT)
+                            </span>
+                            <span class="text-[11px] font-extrabold bg-white px-2 py-0.5 rounded-full text-gray-600 border border-[#FFD6E7]">10s</span>
+                        </div>
+                        <textarea 
+                            id="scene3Output" 
+                            rows="4" 
+                            readonly
+                            class="w-full p-3 rounded-xl bg-white border border-[#FFD6E7] text-gray-800 font-bold text-xs sm:text-sm leading-relaxed focus:outline-none resize-none select-all"
+                        ></textarea>
+                    </div>
+                </div>
+
+                <!-- 3 Tombol Salin Per Scene -->
+                <div class="grid grid-cols-3 gap-2 mb-3">
+                    <button 
+                        type="button"
+                        id="btnCopyScene1"
+                        onclick="handleCopy('scene1Output', 'btnCopyScene1', 'Salin Scene 1')"
+                        class="py-3 px-2 rounded-2xl bg-[#FFE4EF] hover:bg-[#FFD6E7] active:scale-95 text-[#FF4D8D] font-extrabold text-xs sm:text-sm transition-all cursor-pointer text-center"
+                    >
+                        Salin Scene 1
+                    </button>
+                    <button 
+                        type="button"
+                        id="btnCopyScene2"
+                        onclick="handleCopy('scene2Output', 'btnCopyScene2', 'Salin Scene 2')"
+                        class="py-3 px-2 rounded-2xl bg-[#FFE4EF] hover:bg-[#FFD6E7] active:scale-95 text-[#FF4D8D] font-extrabold text-xs sm:text-sm transition-all cursor-pointer text-center"
+                    >
+                        Salin Scene 2
+                    </button>
+                    <button 
+                        type="button"
+                        id="btnCopyScene3"
+                        onclick="handleCopy('scene3Output', 'btnCopyScene3', 'Salin Scene 3')"
+                        class="py-3 px-2 rounded-2xl bg-[#FFE4EF] hover:bg-[#FFD6E7] active:scale-95 text-[#FF4D8D] font-extrabold text-xs sm:text-sm transition-all cursor-pointer text-center"
+                    >
+                        Salin Scene 3
+                    </button>
+                </div>
+
+                <!-- Tombol Besar Pink: Salin Semua 3 Scene -->
+                <button 
+                    type="button"
+                    id="btnCopyAllScenes"
+                    onclick="handleCopyAllScenes()"
+                    class="w-full py-4 px-6 rounded-2xl bg-[#FF4D8D] hover:bg-[#E63977] active:scale-[0.98] text-white font-black text-base sm:text-lg shadow-pink-glow transition-all flex items-center justify-center gap-2 cursor-pointer"
+                >
+                    <span>🎬 Salin Semua 3 Scene</span>
+                </button>
+
+                <!-- Tulisan Kecil Cara Pakai Flow -->
+                <div class="mt-4 p-3.5 rounded-2xl bg-[#FFF5F8] border border-[#FFD6E7] text-xs font-bold text-gray-600 leading-relaxed">
+                    💡 <span class="text-[#FF4D8D] font-extrabold">Cara pakai Flow:</span> Buka <span class="underline">flow.google.com</span> &gt; Ingredients to Video &gt; Upload gambar dari Tab 1 &gt; Tempel Scene 1 &gt; Extend &gt; Scene 2 &gt; Extend &gt; Scene 3 &gt; Export 30 detik
+                </div>
+            </div>
+
+            <!-- KONTEN TAB 3: PENJELASAN DOODLE CUTE + VOICEOVER + TEKS DI LAYAR 💬 -->
+            <div id="tabContent3" class="hidden bg-white rounded-3xl p-5 sm:p-6 border-2 border-[#FFD6E7] shadow-doodle animate-pop">
+                <div class="mb-4">
+                    <h3 class="text-base sm:text-lg font-black text-gray-900 leading-snug">
+                        PENJELASAN DOODLE CUTE + VOICEOVER + TEKS DI LAYAR 💬
+                    </h3>
+                    <p class="text-xs font-bold text-[#FF4D8D] mt-0.5">
+                        Panduan lengkap editing CapCut siap salin & tempel!
+                    </p>
+                </div>
+
+                <div class="space-y-4 mb-5">
+                    <!-- BAGIAN A: NASKAH VOICEOVER / SUARA -->
+                    <div class="bg-[#FFF5F8] p-4 rounded-2xl border-2 border-[#FFD6E7]">
+                        <h4 class="text-xs sm:text-sm font-black text-[#FF4D8D] uppercase mb-2 flex items-center gap-1.5">
+                            <span>🎙️</span> BAGIAN A - NASKAH VOICEOVER / SUARA (Text to Speech CapCut)
+                        </h4>
+                        <textarea 
+                            id="voiceoverOutput" 
+                            rows="9" 
+                            readonly
+                            class="w-full p-3.5 rounded-xl bg-white border border-[#FFD6E7] text-gray-800 font-bold text-xs sm:text-sm leading-relaxed focus:outline-none resize-none select-all"
+                        ></textarea>
+                    </div>
+
+                    <!-- BAGIAN B: TEKS DI LAYAR -->
+                    <div class="bg-[#FFF5F8] p-4 rounded-2xl border-2 border-[#FFD6E7]">
+                        <h4 class="text-xs sm:text-sm font-black text-[#FF4D8D] uppercase mb-2 flex items-center gap-1.5">
+                            <span>📝</span> BAGIAN B - TEKS DI LAYAR (Untuk Teks di CapCut)
+                        </h4>
+                        <textarea 
+                            id="screenTextOutput" 
+                            rows="5" 
+                            readonly
+                            class="w-full p-3.5 rounded-xl bg-white border border-[#FFD6E7] text-gray-800 font-bold text-xs sm:text-sm leading-relaxed focus:outline-none resize-none select-all"
+                        ></textarea>
+                    </div>
+
+                    <!-- BAGIAN C: STIKER DOODLE CUTE YANG HARUS DIPAKAI DI CAPCUT -->
+                    <div class="bg-[#FFF5F8] p-4 rounded-2xl border-2 border-[#FFD6E7]">
+                        <h4 class="text-xs sm:text-sm font-black text-[#FF4D8D] uppercase mb-2 flex items-center gap-1.5">
+                            <span>✨</span> BAGIAN C - STIKER DOODLE CUTE DI CAPCUT
+                        </h4>
+                        <div id="stickerGuideOutput" class="p-3.5 rounded-xl bg-white border border-[#FFD6E7] text-gray-800 font-bold text-xs sm:text-sm leading-relaxed space-y-2">
+                            <!-- Diisi otomatis via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2 Tombol Salin Terpisah -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
+                    <button 
+                        type="button"
+                        id="btnCopyVO"
+                        onclick="handleCopy('voiceoverOutput', 'btnCopyVO', 'Salin Naskah Voiceover')"
+                        class="py-3.5 px-4 rounded-2xl bg-[#FFE4EF] hover:bg-[#FFD6E7] active:scale-95 text-[#FF4D8D] font-extrabold text-xs sm:text-sm transition-all cursor-pointer text-center"
+                    >
+                        🎙️ Salin Naskah Voiceover
+                    </button>
+                    <button 
+                        type="button"
+                        id="btnCopyTeks"
+                        onclick="handleCopy('screenTextOutput', 'btnCopyTeks', 'Salin Teks Di Layar')"
+                        class="py-3.5 px-4 rounded-2xl bg-[#FFE4EF] hover:bg-[#FFD6E7] active:scale-95 text-[#FF4D8D] font-extrabold text-xs sm:text-sm transition-all cursor-pointer text-center"
+                    >
+                        📝 Salin Teks Di Layar
+                    </button>
+                </div>
+
+                <!-- Tombol Besar Pink: Salin Semua Penjelasan -->
+                <button 
+                    type="button"
+                    id="btnCopyAllTab3"
+                    onclick="handleCopyAllTab3()"
+                    class="w-full py-4 px-6 rounded-2xl bg-[#FF4D8D] hover:bg-[#E63977] active:scale-[0.98] text-white font-black text-base sm:text-lg shadow-pink-glow transition-all flex items-center justify-center gap-2 cursor-pointer"
+                >
+                    <span>💬 Salin Semua Penjelasan</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="text-center mt-8 text-xs font-extrabold text-gray-400">
+            Made with 💖 by T.R.I.A.N.A - Dunia Digital • Triana Vlog
+        </footer>
+    </div>
+
+    <script>
+        // Data lengkap 30 Kategori beserta ikon, judul, deskripsi Indonesia, deskripsi Inggris, & Hook Voiceover
+        const categories = [
+            {
+                id: 1,
+                icon: "🐜",
+                title: "Tiny Ants Cooking",
+                desc: "Semut kecil lagi masak di dapur raksasa",
+                enPrompt: "surrounded by tiny adorable miniature ants wearing cute chef hats cooking together in a giant oversized kitchen",
+                hook: "Lucu banget kan liat semut-semut kecil masak bareng?"
+            },
+            {
+                id: 2,
+                icon: "🍓",
+                title: "Dapur Strawberry",
+                desc: "Dapur bentuk strawberry di pulau",
+                enPrompt: "inside a whimsical giant strawberry-shaped kitchen house on a charming dreamy tropical island",
+                hook: "Gemes banget dapurnya bentuk strawberry di tengah pulau!"
+            },
+            {
+                id: 3,
+                icon: "🦞",
+                title: "Lobster Warna-Warni",
+                desc: "Lobster lucu warna-warni lagi gendong bayi",
+                enPrompt: "held gently by a cute colorful pastel lobster cradling a tiny baby lobster, whimsical adorable scene",
+                hook: "Ya ampun lucu banget lobster warna-warni lagi gendong bayi!"
+            },
+            {
+                id: 4,
+                icon: "🤳",
+                title: "POV Hands",
+                desc: "Sudut pandang tangan orang pertama",
+                enPrompt: "first-person POV shot of aesthetic manicured hands holding and presenting the item",
+                hook: "Penasaran gak sih gimana rasanya pegang langsung produk viral ini?"
+            },
+            {
+                id: 5,
+                icon: "📦",
+                title: "Unboxing",
+                desc: "Momen membuka kemasan produk baru",
+                enPrompt: "aesthetic unboxing moment with hands opening a luxury cute packaging box filled with tissue paper",
+                hook: "Yuk kita unboxing bareng paket gemes yang baru datang ini!"
+            },
+            {
+                id: 6,
+                icon: "⚙️",
+                title: "Product Demo",
+                desc: "Demonstrasi fungsi & cara kerja produk",
+                enPrompt: "clear visual demonstration showcasing how the product works and its key functional features in action",
+                hook: "Biar gak penasaran, langsung kita tes cara kerjanya ya Bun!"
+            },
+            {
+                id: 7,
+                icon: "✨",
+                title: "Product In Use",
+                desc: "Produk sedang digunakan dalam aktivitas nyata",
+                enPrompt: "captured naturally while being used in a real-life daily aesthetic routine",
+                hook: "Ini rahasia rutinitas harian aku biar makin praktis dan cantik!"
+            },
+            {
+                id: 8,
+                icon: "🔍",
+                title: "Close-Up Detail",
+                desc: "Sorotan makro tekstur, bahan & detail",
+                enPrompt: "extreme macro close-up photography highlighting intricate textures, premium materials, and fine craftsmanship",
+                hook: "Coba zoom sedekat ini, tekstur dan bahannya beneran mewah!"
+            },
+            {
+                id: 9,
+                icon: "🏆",
+                title: "Product Showcase",
+                desc: "Presentasi utama produk secara heroik",
+                enPrompt: "heroic centerpiece product showcase on an elevated pedestal with dramatic rim lighting",
+                hook: "Kenalin nih primadona yang lagi dicari-cari banyak orang!"
+            },
+            {
+                id: 10,
+                icon: "📱",
+                title: "Hands-On Review",
+                desc: "Gaya ulasan konten kreator / affiliate",
+                enPrompt: "authentic content creator hands-on review angle, bright inviting social media aesthetic",
+                hook: "Spill jujur tanpa filter buat Bunda yang dari kemarin nanyain!"
+            },
+            {
+                id: 11,
+                icon: "🧥",
+                title: "Hanger Product Display",
+                desc: "Produk digantung rapi dengan pencahayaan cantik",
+                enPrompt: "neatly displayed on a stylish aesthetic hanger against a soft clean backdrop with flattering studio illumination",
+                hook: "Lihat deh jatuhnya cantik banget pas digantung rapi kayak gini!"
+            },
+            {
+                id: 12,
+                icon: "📐",
+                title: "Flatlay Product Display",
+                desc: "Foto dari atas 90 derajat",
+                enPrompt: "90-degree top-down flatlay photography arranged neatly on a smooth surface",
+                hook: "Estetik banget kan tampilan dari atasnya, rapi memanjakan mata!"
+            },
+            {
+                id: 13,
+                icon: "📸",
+                title: "Clean Studio Product",
+                desc: "Latar studio bersih & pink pastel",
+                enPrompt: "clean minimalist commercial studio photography with seamless soft pink pastel background",
+                hook: "Tampilannya bersih dan manis banget, bikin jatuh cinta pada pandangan pertama!"
+            },
+            {
+                id: 14,
+                icon: "🏡",
+                title: "Lifestyle Product Display",
+                desc: "Produk di lingkungan rumah nyata",
+                enPrompt: "placed naturally in a cozy, sunlit modern home interior lifestyle setting",
+                hook: "Cocok banget ditaruh di sudut rumah Bunda, bikin suasana makin estetik!"
+            },
+            {
+                id: 15,
+                icon: "🪵",
+                title: "Tabletop Product Display",
+                desc: "Penataan produk estetik di atas meja",
+                enPrompt: "aesthetic tabletop arrangement on a chic marble and wood vanity table with soft props",
+                hook: "Meja rias langsung naik kelas begitu ada produk cantik ini!"
+            },
+            {
+                id: 16,
+                icon: "🌅",
+                title: "Aesthetic Product Display",
+                desc: "Pencahayaan golden hour & bayangan artistik",
+                enPrompt: "bathed in warm golden hour sunlight casting artistic window blind shadows",
+                hook: "Kena cahaya sore aja kilauannya secantik ini, Bun!"
+            },
+            {
+                id: 17,
+                icon: "🎨",
+                title: "Multi Product Flatlay",
+                desc: "Flatlay beberapa produk tersusun harmonis",
+                enPrompt: "harmonious overhead flatlay composition featuring multiple matching items arranged symmetrically",
+                hook: "Satu paket lengkap yang tersusun harmonis, wajib punya semuanya!"
+            },
+            {
+                id: 18,
+                icon: "👜",
+                title: "Accessories Collection",
+                desc: "Koleksi tas, jam tangan & aksesoris",
+                enPrompt: "curated luxury accessories collection display with handbags, watches, and jewelry accents",
+                hook: "Koleksi aksesoris gemes yang bikin penampilan Bunda makin anggun!"
+            },
+            {
+                id: 19,
+                icon: "💄",
+                title: "Beauty Product Collection",
+                desc: "Rangkaian skincare & kosmetik lengkap",
+                enPrompt: "complete skincare and cosmetics beauty collection arranged with glossy droplets and silk fabric",
+                hook: "Rangkaian skincare andalan biar wajah makin sehat dan glowing!"
+            },
+            {
+                id: 20,
+                icon: "🛒",
+                title: "Product Catalog Grid",
+                desc: "Tampilan katalog e-commerce profesional",
+                enPrompt: "professional e-commerce catalog layout with crisp edges and balanced studio framing",
+                hook: "Tampilan katalog resmi yang rapi dan terpercaya!"
+            },
+            {
+                id: 21,
+                icon: "📰",
+                title: "Editorial Product Collection",
+                desc: "Komposisi koleksi bernuansa editorial",
+                enPrompt: "high-fashion magazine editorial composition with sculptural pedestals and artistic styling",
+                hook: "Vibes-nya berkelas banget kayak pemotretan majalah fashion!"
+            },
+            {
+                id: 22,
+                icon: "🌗",
+                title: "Before After",
+                desc: "Perbandingan visual sebelum & sesudah",
+                enPrompt: "clean split-screen visual comparison showing dramatic before and after transformation results",
+                hook: "Lihat bedanya sebelum dan sesudah pakai, beneran nyata hasilnya!"
+            },
+            {
+                id: 23,
+                icon: "🤍",
+                title: "Minimalist Product",
+                desc: "Komposisi minimalis bersih dengan ruang lega",
+                enPrompt: "ultra-minimalist composition with generous negative space, serene and uncluttered",
+                hook: "Simpel, bersih, dan elegan tanpa banyak drama!"
+            },
+            {
+                id: 24,
+                icon: "💎",
+                title: "Luxury Product",
+                desc: "Pencahayaan dramatis mewah & premium",
+                enPrompt: "opulent luxury commercial photography with dramatic chiaroscuro lighting, velvet, and subtle reflections",
+                hook: "Kesan mewah dan eksklusifnya langsung terasa dari tampilan pertamanya!"
+            },
+            {
+                id: 25,
+                icon: "🎈",
+                title: "Creative Lifestyle",
+                desc: "Konsep gaya hidup kreatif & segar",
+                enPrompt: "fresh creative lifestyle concept with playful floating elements and vibrant youthful energy",
+                hook: "Konsepnya seger dan ceria banget, bikin mood langsung naik!"
+            },
+            {
+                id: 26,
+                icon: "👗",
+                title: "Hanger Collection Grid",
+                desc: "Koleksi produk dalam rak / gantungan rapi",
+                enPrompt: "boutique clothing rack collection neatly organized on matching rose-gold hangers",
+                hook: "Berasa lagi pilih-pilih baju di butik pribadi yang super gemes!"
+            },
+            {
+                id: 27,
+                icon: "🍱",
+                title: "Product Collection Grid",
+                desc: "Susunan grid katalog beberapa produk",
+                enPrompt: "organized knolling grid arrangement showcasing a full collection of items in neat rows",
+                hook: "Semua varian tersusun rapi, tinggal pilih favorit Bunda!"
+            },
+            {
+                id: 28,
+                icon: "👚",
+                title: "Fashion Collection",
+                desc: "Tampilan koleksi busana satu seri",
+                enPrompt: "cohesive fashion lookbook series display showcasing coordinated outfits and fabric textures",
+                hook: "Satu seri koleksi busana yang cantik banget dipakai kembaran atau harian!"
+            },
+            {
+                id: 29,
+                icon: "👠",
+                title: "Footwear Collection",
+                desc: "Koleksi sepatu / alas kaki terkurasi",
+                enPrompt: "curated stylish footwear collection displayed on modern geometric acrylic risers",
+                hook: "Alas kaki super nyaman dan cantik yang bikin langkah Bunda makin percaya diri!"
+            },
+            {
+                id: 30,
+                icon: "✍️",
+                title: "Custom Style",
+                desc: "Tulis sendiri konsep gaya",
+                enPrompt: "",
+                hook: "Lucu banget kan konsep spesial satu ini?"
+            }
+        ];
+
+        // State: null artinya belum ada kartu yang dipilih di awal
+        let selectedCategoryId = null;
+        let activeTab = 1;
+
+        // Referensi Elemen DOM
+        const categoryGrid = document.getElementById('categoryGrid');
+        const selectedBadge = document.getElementById('selectedBadge');
+        const customStyleWrapper = document.getElementById('customStyleWrapper');
+        const customStyleInput = document.getElementById('customStyleInput');
+        
+        // 6 Input
+        const inputNama = document.getElementById('inputNama');
+        const inputMood = document.getElementById('inputMood');
+        const inputFungsi = document.getElementById('inputFungsi');
+        const inputManfaat = document.getElementById('inputManfaat');
+        const inputKualitas = document.getElementById('inputKualitas');
+        const inputPromo = document.getElementById('inputPromo');
+
+        // Tab & Output Containers
+        const noSelectionNotice = document.getElementById('noSelectionNotice');
+        const tabContents = {
+            1: document.getElementById('tabContent1'),
+            2: document.getElementById('tabContent2'),
+            3: document.getElementById('tabContent3')
+        };
+        const tabBtns = {
+            1: document.getElementById('tabBtn1'),
+            2: document.getElementById('tabBtn2'),
+            3: document.getElementById('tabBtn3')
+        };
+
+        // Output Textareas
+        const promptGambarOutput = document.getElementById('promptGambarOutput');
+        const scene1Output = document.getElementById('scene1Output');
+        const scene2Output = document.getElementById('scene2Output');
+        const scene3Output = document.getElementById('scene3Output');
+        const voiceoverOutput = document.getElementById('voiceoverOutput');
+        const screenTextOutput = document.getElementById('screenTextOutput');
+        const stickerGuideOutput = document.getElementById('stickerGuideOutput');
+
+        // Fungsi Mengisi Contoh Otomatis (Serum)
+        function fillExampleData() {
+            inputNama.value = "Serum Wajah Glowing Pink";
+            inputMood.value = "Pink Pastel";
+            inputFungsi.value = "Mencerahkan & Melembabkan";
+            inputManfaat.value = "Glowing 7 hari, Flek Memudar";
+            inputKualitas.value = "BPOM, 100% Original, Bahan Alami";
+            inputPromo.value = "Diskon 50% + Gratis Ongkir, Checkout Sekarang";
+            updateAllOutputs();
+        }
+
+        // Ambil nilai input dengan fallback default sesuai permintaan
+        function getInputValues() {
+            return {
+                nama: inputNama.value.trim() || "Beautiful Product",
+                mood: inputMood.value.trim() || "Pink Pastel",
+                fungsi: inputFungsi.value.trim() || "Menampilkan produk dengan cantik",
+                manfaat: inputManfaat.value.trim() || "Membuat pembeli tertarik",
+                kualitas: inputKualitas.value.trim() || "100% Original, Kualitas Premium",
+                promo: inputPromo.value.trim() || "Checkout Sekarang"
+            };
+        }
+
+        // Render Grid 2 Kolom (30 Kartu)
+        function renderCategories() {
+            categoryGrid.innerHTML = '';
+
+            categories.forEach((cat) => {
+                const isSelected = cat.id === selectedCategoryId;
+
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.onclick = () => selectCategory(cat.id);
+
+                // Styling kartu: border pink tebal + background #FFE4EF + centang pink + doodle hati muncul saat dipilih
+                card.className = `group relative text-left p-3.5 sm:p-4 rounded-2xl transition-all duration-200 flex flex-col justify-between cursor-pointer active:scale-[0.98] ${
+                    isSelected
+                        ? 'bg-[#FFE4EF] border-[2.5px] border-[#FF4D8D] shadow-doodle-active'
+                        : 'bg-white border-2 border-[#FFD6E7] hover:border-[#FF4D8D]/60 shadow-xs'
+                }`;
+
+                card.innerHTML = `
+                    <!-- Doodle hati muncul di pojok kiri bawah kartu saat dipilih -->
+                    ${isSelected ? `
+                        <span class="absolute -top-2.5 -left-2 text-base animate-pop select-none drop-shadow-xs">💖</span>
+                    ` : ''}
+
+                    <!-- Baris Atas: Emoji di kotak pink muda & Radio/Centang di kanan atas -->
+                    <div class="flex items-start justify-between w-full mb-2.5">
+                        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl ${isSelected ? 'bg-white border border-[#FFD6E7]' : 'bg-[#FFE4EF]'} flex items-center justify-center text-2xl transition-colors">
+                            ${cat.icon}
+                        </div>
+                        
+                        <!-- Radio / Tanda Centang Pink -->
+                        <div class="w-6 h-6 rounded-full flex items-center justify-center transition-all ${
+                            isSelected
+                                ? 'bg-[#FF4D8D] border-2 border-[#FF4D8D] text-white scale-105'
+                                : 'bg-white border-2 border-[#FFD6E7] group-hover:border-[#FF4D8D]/50'
+                        }">
+                            ${isSelected ? `
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                            ` : ''}
+                        </div>
+                    </div>
+
+                    <!-- Baris Bawah: Judul Tebal & Deskripsi 1 Kalimat -->
+                    <div>
+                        <h3 class="font-black text-gray-900 text-xs sm:text-sm leading-snug mb-1">
+                            ${cat.id}. ${cat.title}
+                        </h3>
+                        <p class="text-[11px] sm:text-xs font-bold text-gray-600 leading-snug line-clamp-2">
+                            ${cat.desc}
+                        </p>
+                    </div>
+                `;
+
+                categoryGrid.appendChild(card);
+            });
+        }
+
+        // Pilih Kartu
+        function selectCategory(id) {
+            selectedCategoryId = id;
+            const selectedCat = categories.find(c => c.id === id);
+
+            // Update badge status pilihan
+            selectedBadge.textContent = `${selectedCat.icon} ${selectedCat.title}`;
+            selectedBadge.className = "text-xs font-black text-white bg-[#FF4D8D] px-3 py-1 rounded-full shadow-xs";
+
+            // Tampilkan textarea custom jika kartu 30 dipilih
+            if (id === 30) {
+                customStyleWrapper.classList.remove('hidden');
+                setTimeout(() => customStyleInput.focus(), 100);
+            } else {
+                customStyleWrapper.classList.add('hidden');
+            }
+
+            renderCategories();
+            updateTabVisibility();
+            updateAllOutputs();
+        }
+
+        // Ganti Tab (1, 2, atau 3)
+        function switchTab(tabNumber) {
+            activeTab = tabNumber;
+
+            [1, 2, 3].forEach(num => {
+                if (num === tabNumber) {
+                    tabBtns[num].className = "py-2.5 px-2 rounded-2xl font-black text-[11px] sm:text-xs leading-tight transition-all cursor-pointer bg-[#FF4D8D] text-white shadow-sm flex flex-col items-center justify-center text-center gap-0.5";
+                } else {
+                    tabBtns[num].className = "py-2.5 px-2 rounded-2xl font-black text-[11px] sm:text-xs leading-tight transition-all cursor-pointer text-gray-600 hover:bg-[#FFF5F8] flex flex-col items-center justify-center text-center gap-0.5";
+                }
+            });
+
+            updateTabVisibility();
+        }
+
+        // Atur visibilitas konten tab vs pesan "Pilih 1 kartu di atas dulu ya, Bun! 💖"
+        function updateTabVisibility() {
+            if (selectedCategoryId === null) {
+                noSelectionNotice.classList.remove('hidden');
+                tabContents[1].classList.add('hidden');
+                tabContents[2].classList.add('hidden');
+                tabContents[3].classList.add('hidden');
+            } else {
+                noSelectionNotice.classList.add('hidden');
+                [1, 2, 3].forEach(num => {
+                    if (num === activeTab) {
+                        tabContents[num].classList.remove('hidden');
+                    } else {
+                        tabContents[num].classList.add('hidden');
+                    }
+                });
+            }
+        }
+
+        // Generate Semua Isi untuk Tab 1, Tab 2, dan Tab 3
+        function updateAllOutputs() {
+            if (selectedCategoryId === null) return;
+
+            const vals = getInputValues();
+            const selectedCat = categories.find(c => c.id === selectedCategoryId);
+
+            // Deskripsi gaya terpilih
+            let styleDesc = selectedCat.enPrompt;
+            if (selectedCat.id === 30) {
+                const customText = customStyleInput.value.trim();
+                styleDesc = customText !== '' ? customText : 'custom cute creative aesthetic concept';
+            }
+
+            // 1. TAB 1 - PROMPT GAMBAR
+            promptGambarOutput.value = `Hyper-realistic professional photo of ${vals.nama}, ${styleDesc}, ${vals.mood} aesthetic, soft studio lighting, highly detailed, 9:16`;
+
+            // 2. TAB 2 - PROMPT VIDEO JUALAN FLOW AI - 30 DETIK (3 Scene x 10 Detik)
+            scene1Output.value = `SCENE 1 (0-10 Detik - HOOK + MASALAH):\nUsing the uploaded image as reference, keep the same characters, same colors, same ${vals.nama} design. Add cute hand-drawn doodle overlays: pink hearts, yellow stars, squiggly arrows, "WOW!" sticker, cloud outlines. Camera slowly zooms in. Show problem / hook related to ${vals.nama}. ${vals.mood} lighting, hyper-realistic + cute doodle, 9:16, 10 seconds, no text, no subtitles.`;
+
+            scene2Output.value = `SCENE 2 (10-20 Detik - FUNGSI + MANFAAT + KUALITAS):\nContinue from previous scene, same characters, same colors, same ${vals.nama}. Keep cute doodle overlays: circle highlight around product, arrow pointing to product, "BEST SELLER" badge, hearts. Camera moves to close-up. Show product being used. Show Function: ${vals.fungsi}. Show Benefit: ${vals.manfaat}. Show Quality proof: ${vals.kualitas}. Clear demonstration, ${vals.mood} lighting, hyper-realistic + cute doodle, 9:16, 10 seconds, no text, no subtitles.`;
+
+            scene3Output.value = `SCENE 3 (20-30 Detik - BUKTI + CHECKOUT):\nContinue from previous scene, same characters, same colors. Keep cute doodle overlays: confetti, stars, "CHECKOUT!" badge, shopping bag doodle. Camera slowly pulls back to wide shot. Show happy result after using ${vals.nama}, show before-after, happy confident customer. Promo: ${vals.promo}. Beautiful happy ending, ${vals.mood} lighting, hyper-realistic + cute doodle, 9:16, 10 seconds, no text, no subtitles.`;
+
+            // 3. TAB 3 - PENJELASAN DOODLE CUTE + VOICEOVER + TEKS DI LAYAR
+            // Bagian A: Naskah Voiceover
+            voiceoverOutput.value = `NASKAH LENGKAP:\n"Halo Bun! Ini dia ${vals.nama}... Fungsinya ${vals.fungsi}... Manfaatnya ${vals.manfaat}... Kualitasnya ${vals.kualitas}... Lagi ${vals.promo}! Checkout sekarang ya Bun, stok terbatas!"\n\nPISAH PER SCENE:\n• Voiceover Scene 1 (0-10s): "Halo Bun! Lihat deh ${vals.nama} ini! ${selectedCat.hook}"\n• Voiceover Scene 2 (10-20s): "Fungsinya ${vals.fungsi}. Manfaatnya ${vals.manfaat}. Kualitasnya ${vals.kualitas}. Lihat deh detailnya, asli, bukan editan!"\n• Voiceover Scene 3 (20-30s): "Hasilnya secantik ini! Lagi ${vals.promo}! Checkout sekarang di keranjang ya Bun, sebelum kehabisan!"`;
+
+            // Bagian B: Teks di Layar
+            screenTextOutput.value = `Teks Scene 1: "LIHAT DEH BUN! 💖 ${vals.nama}"\nTeks Scene 2: "FUNGSI: ${vals.fungsi} | MANFAAT: ${vals.manfaat} | KUALITAS: ${vals.kualitas} ✅"\nTeks Scene 3: "${vals.promo} 🛒 CHECKOUT SEKARANG!"`;
+
+            // Bagian C: Stiker Doodle Cute & Cara Pakai CapCut
+            stickerGuideOutput.innerHTML = `
+                <p><span class="text-[#FF4D8D] font-black">• Scene 1:</span> Stiker hati pink, bintang kuning, panah corat-coret, stiker "WOW!"</p>
+                <p><span class="text-[#FF4D8D] font-black">• Scene 2:</span> Stiker lingkaran highlight, panah ke produk, badge "BEST SELLER", "BPOM!", "ORIGINAL!"</p>
+                <p><span class="text-[#FF4D8D] font-black">• Scene 3:</span> Stiker confetti, tas belanja doodle, badge "CHECKOUT!", "DISKON!", hati pink.</p>
+                <div class="mt-2 pt-2 border-t border-dashed border-[#FFD6E7] text-xs text-gray-600">
+                    💡 <span class="text-[#FF4D8D] font-black">Cara pakai CapCut:</span> Buka video 30 detik &gt; Cari di Stiker: <span class="text-gray-900">"doodle", "heart", "star", "arrow"</span> &gt; Tempel di atas produk &gt; Tambah Teks di atas &gt; Klik <span class="text-gray-900">Text to Speech</span> &gt; Pilih suara perempuan ceria &gt; Tempel Naskah Voiceover &gt; Export.
+                </div>
+            `;
+        }
+
+        // Helper Copy Text Universal (Kompatibel Iframe & Mobile)
+        function copyToClipboard(text) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            temp.setSelectionRange(0, 99999);
+
+            try {
+                const ok = document.execCommand('copy');
+                if (!ok && navigator.clipboard) {
+                    navigator.clipboard.writeText(text);
+                }
+            } catch (err) {
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(text);
+                }
+            }
+
+            document.body.removeChild(temp);
+            window.getSelection().removeAllRanges();
+        }
+
+        // Ubah teks tombol menjadi "Tersalin! ✅" selama 2 detik
+        function animateButtonFeedback(btnId, originalHTML) {
+            const btn = document.getElementById(btnId);
+            if (!btn) return;
+            btn.innerHTML = `<span>Tersalin! ✅</span>`;
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+            }, 2000);
+        }
+
+        // Handler Salin dari ID Textarea
+        function handleCopy(textareaId, btnId, originalLabel) {
+            const el = document.getElementById(textareaId);
+            if (!el || !el.value) return;
+            copyToClipboard(el.value);
+            const btn = document.getElementById(btnId);
+            const currentHTML = btn.innerHTML;
+            animateButtonFeedback(btnId, currentHTML);
+        }
+
+        // Handler Salin Semua 3 Scene (Tab 2)
+        function handleCopyAllScenes() {
+            const combined = `${scene1Output.value}\n\n${scene2Output.value}\n\n${scene3Output.value}`;
+            copyToClipboard(combined);
+            const btn = document.getElementById('btnCopyAllScenes');
+            animateButtonFeedback('btnCopyAllScenes', btn.innerHTML);
+        }
+
+        // Handler Salin Semua Penjelasan (Tab 3)
+        function handleCopyAllTab3() {
+            const stickerPlainText = `BAGIAN C - STIKER DOODLE CUTE YANG HARUS DIPAKAI DI CAPCUT:\nScene 1: Stiker hati pink, bintang kuning, panah corat-coret, stiker "WOW!"\nScene 2: Stiker lingkaran highlight, panah ke produk, badge "BEST SELLER", "BPOM!", "ORIGINAL!"\nScene 3: Stiker confetti, tas belanja doodle, badge "CHECKOUT!", "DISKON!", hati pink.\nCara pakai CapCut: Buka video 30 detik > Cari di Stiker: "doodle", "heart", "star", "arrow" > Tempel di atas produk > Tambah Teks di atas > Klik Text to Speech > Pilih suara perempuan ceria > Tempel Naskah Voiceover > Export.`;
+            
+            const combined = `BAGIAN A - NASKAH VOICEOVER / SUARA:\n${voiceoverOutput.value}\n\nBAGIAN B - TEKS DI LAYAR:\n${screenTextOutput.value}\n\n${stickerPlainText}`;
+            copyToClipboard(combined);
+            const btn = document.getElementById('btnCopyAllTab3');
+            animateButtonFeedback('btnCopyAllTab3', btn.innerHTML);
+        }
+
+        // Reset Semua Input & Pilihan
+        function resetAll() {
+            inputNama.value = '';
+            inputMood.value = '';
+            inputFungsi.value = '';
+            inputManfaat.value = '';
+            inputKualitas.value = '';
+            inputPromo.value = '';
+            customStyleInput.value = '';
+            selectedCategoryId = null;
+
+            selectedBadge.textContent = 'Belum dipilih';
+            selectedBadge.className = 'text-xs font-extrabold text-[#FF4D8D] bg-white border border-[#FFD6E7] px-3 py-1 rounded-full shadow-xs';
+            customStyleWrapper.classList.add('hidden');
+
+            renderCategories();
+            updateTabVisibility();
+        }
+
+        // Event Listeners untuk Update Real-Time saat mengetik
+        [inputNama, inputMood, inputFungsi, inputManfaat, inputKualitas, inputPromo, customStyleInput].forEach(el => {
+            el.addEventListener('input', updateAllOutputs);
+        });
+
+        // Inisialisasi Halaman
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCategories();
+            updateTabVisibility();
+        });
+    </script>
+</body>
+</html>
